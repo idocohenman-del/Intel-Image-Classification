@@ -1,3 +1,4 @@
+import os
 import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers
@@ -39,6 +40,7 @@ history = model.fit(
     epochs=10
 )
 
+os.makedirs("saved_models", exist_ok=True)
 model.save("saved_models/linear_model.keras")
 print("Linear model saved")
 

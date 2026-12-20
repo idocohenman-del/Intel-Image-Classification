@@ -23,7 +23,7 @@ for img_name in images:
     img_path = os.path.join(IMAGE_DIR, img_name)
 
     img = image.load_img(img_path, target_size=IMG_SIZE)
-    img_array = image.img_to_array(img) / 255.0
+    img_array = image.img_to_array(img)   # raw 0-255 pixels: the model rescales them itself
     img_array = np.expand_dims(img_array, axis=0)
 
     preds = model.predict(img_array, verbose=0)

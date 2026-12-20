@@ -37,7 +37,7 @@ Conv2D(128) → MaxPool
 Flatten → Dense(128, ReLU) → Dropout(0.5) → Dense(6, softmax)
 ```
 
-Trained with Adam and sparse categorical cross-entropy (15 epochs in the notebook, 10 in the standalone script).
+Trained with Adam and sparse categorical cross-entropy (15 epochs in the notebook). The standalone script `train_improved_cnn.py` also adds data augmentation (random flips, rotation and zoom) and trains for 10 epochs.
 
 ---
 
@@ -60,10 +60,12 @@ seg_pred/    # unlabelled images for prediction
 pip install tensorflow numpy matplotlib
 
 # Train (each script saves its model to saved_models/)
-mkdir -p saved_models
 python train_linear_model.py
 python train_baseline_cnn.py
 python train_improved_cnn.py
+
+# Evaluate a saved model on the labelled seg_test/ images
+python test_model.py
 
 # Predict labels for unlabelled images in seg_pred/
 python predict_unlabeled.py
@@ -82,7 +84,7 @@ train_baseline_cnn.py              # baseline CNN
 train_improved_cnn.py              # improved CNN with dropout
 predict_unlabeled.py               # label every image in seg_pred/
 predict_batch.py                   # label the first N images in a folder
-test_model.py                      # evaluate a saved model
+test_model.py                      # evaluate a saved model on seg_test/
 ```
 
 ---
@@ -90,7 +92,7 @@ test_model.py                      # evaluate a saved model
 ## Limitations and next steps
 
 - Validation and test currently use the same `seg_test` folder, so the test score is slightly optimistic. Next step: split a separate validation set out of `seg_train`.
-- Add data augmentation (flips, rotations) and early stopping.
+- Bring the augmentation from `train_improved_cnn.py` into the notebook, and add early stopping.
 - Try transfer learning (e.g. MobileNetV2 or ResNet50), which typically reaches 90%+ on this dataset.
 - Add a confusion matrix: glacier vs. mountain and buildings vs. street are the classes most likely to be confused.
 
