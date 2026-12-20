@@ -1,5 +1,7 @@
 # Intel Image Classification
 
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-FF6F00?logo=tensorflow&logoColor=white) ![Best test accuracy](https://img.shields.io/badge/best%20test%20accuracy-79.8%25-brightgreen) ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+
 Classifying natural-scene photos into six categories with deep learning, and comparing how much each model design actually helps.
 
 **Classes:** buildings · forest · glacier · mountain · sea · street
@@ -57,7 +59,7 @@ seg_pred/    # unlabelled images for prediction
 ## How to run
 
 ```bash
-pip install tensorflow numpy matplotlib
+pip install -r requirements.txt
 
 # Train (each script saves its model to saved_models/)
 python train_linear_model.py
@@ -78,6 +80,7 @@ Or open `Intel_Image_Classification.ipynb` to follow the full experiment step by
 ## Project structure
 
 ```
+requirements.txt                   # Python dependencies
 Intel_Image_Classification.ipynb   # full experiment: data, 3 models, curves, comparison
 train_linear_model.py              # linear baseline
 train_baseline_cnn.py              # baseline CNN
@@ -97,6 +100,10 @@ test_model.py                      # evaluate a saved model on seg_test/
 - Add a confusion matrix: glacier vs. mountain and buildings vs. street are the classes most likely to be confused.
 
 ---
+
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 ## Author
 
